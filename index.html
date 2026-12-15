@@ -91,10 +91,6 @@
         .barra { height: 18px; background: rgba(0,0,0,0.12); border-radius: 999px; margin: 12px 0 4px; overflow: hidden; }
         .barra-preenchida { height: 100%; width: 0; border-radius: 999px; transition: width 0.5s ease; }
 
-        .teclado { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 4px 0 14px; }
-        .teclado button { background: #f0f0f0; color: #111; box-shadow: none; font-size: 1.25rem; padding: 13px 0; border: 2px solid #d4d4d4; }
-        body.escuro .teclado button { background: #2a2a2a; color: #fff; border-color: #444; }
-        input.ativo { border-color: #84cc16; box-shadow: 0 0 0 3px rgba(162,255,0,0.35); }
         body.escuro button.limpar { background: #2a2a2a; color: #bbb; }
     </style>
 </head>
@@ -129,13 +125,6 @@
         <div class="campo">
             <label for="prod" id="lbl-prod">Total Produzido:</label>
             <input type="text" id="prod" inputmode="numeric" placeholder="Ex: 300">
-        </div>
-
-        <div class="teclado" id="teclado">
-            <button type="button" data-tecla="1">1</button><button type="button" data-tecla="2">2</button><button type="button" data-tecla="3">3</button>
-            <button type="button" data-tecla="4">4</button><button type="button" data-tecla="5">5</button><button type="button" data-tecla="6">6</button>
-            <button type="button" data-tecla="7">7</button><button type="button" data-tecla="8">8</button><button type="button" data-tecla="9">9</button>
-            <button type="button" data-tecla=",">,</button><button type="button" data-tecla="0">0</button><button type="button" data-tecla="apagar">⌫</button>
         </div>
 
         <button id="btn">Calcular Agora</button>
@@ -236,14 +225,6 @@
                 escuro: document.body.classList.contains('escuro'), idioma })); } catch (e) {}
         }
         
-        let campoAtivo = $('meta');
-        function marcarCampo() {
-            $('meta').classList.toggle('ativo', campoAtivo === $('meta'));
-            $('prod').classList.toggle('ativo', campoAtivo === $('prod'));
-        }
-        $('meta').addEventListener('focus', function () { campoAtivo = $('meta'); marcarCampo(); });
-        $('prod').addEventListener('focus', function () { campoAtivo = $('prod'); marcarCampo(); });
-        marcarCampo();
         (function turnoAutomatico() {
             const agora = new Date();
             const min = agora.getHours() * 60 + agora.getMinutes();
@@ -272,14 +253,6 @@
             $('tempo').value = valor;
         })();
 
-        document.querySelectorAll('#teclado button').forEach(function (b) {
-            b.addEventListener('click', function () {
-                const tecla = b.dataset.tecla;
-                if (tecla === 'apagar') campoAtivo.value = campoAtivo.value.slice(0, -1);
-                else if (tecla === ',' && campoAtivo === $('prod')) { /* producao e inteira */ }
-                else if (tecla === ',' && campoAtivo.value.includes(',')) { /* ja tem virgula */ }
-                else campoAtivo.value += tecla;
-            });
         });
 
         const TUT = {
@@ -287,16 +260,14 @@
                 ['🎉','Nova versão!','O app foi atualizado. Vou te mostrar rapidinho o que mudou.'],
                 ['🕕','Turnos na escala 5x2','1º 06h-15h24, 2º 15h24-00h27, 3º 21h36-06h, já com os minutos úteis de cada um.'],
                 ['🔄','Muda sozinho','Ao abrir, o app escolhe o turno sozinho pela hora do celular e lembra do seu turno. Se precisar, é só trocar na lista.'],
-                ['⌨️','Teclado próprio','Toque no campo Meta ou Produzido e digite pelo teclado grande do app, sem abrir o teclado do celular.'],
                 ['📊','Barrinha de eficiência','No resultado, a barrinha mostra como você está: verde 100% ou mais, amarela perto da meta, vermelha longe.'],
                 ['🎯','Peças para zerar','Se o saldo ficar negativo, o app mostra quantas peças faltam para zerar, e o tempo também em horas e minutos.'],
                 ['🌙','Escuro e inglês','No topo você troca para o modo escuro e para inglês. O app lembra da sua escolha. Bom turno!']
             ],
             en: [
                 ['🎉','New version!','The app was updated. Here is a quick tour of what changed.'],
-                ['🕕','Shifts on the 5x2 schedule','1st 06:00-15:24, 2nd 15:24-00:27, 3rd 21:36-06:00 and Admin 07:30-17:00, with working minutes for each.'],
+                ['🕕','Shifts on the 5x2 schedule','1st 06:00-15:24, 2nd 15:24-00:27, 3rd 21:36-06:00 with working minutes for each.'],
                 ['🔄','It switches by itself','When you open it, the app picks the shift by your phone time and remembers your shift. You can still change it in the list.'],
-                ['⌨️','Built-in keypad','Tap the Target or Produced field and type on the app big keypad, no phone keyboard needed.'],
                 ['📊','Efficiency bar','In the result, the bar shows how you are doing: green 100% or more, yellow close, red far.'],
                 ['🎯','Pieces to break even','If the balance is negative, the app shows how many pieces are needed to break even, plus hours and minutes.'],
                 ['🌙','Dark and Portuguese','At the top you can switch dark mode and language. The app remembers your choice. Have a good shift!']
