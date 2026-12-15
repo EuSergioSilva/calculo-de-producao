@@ -117,7 +117,6 @@
                 <option value="494">1º TURNO 06h00-15h24 (494 MIN)</option>
                 <option value="473">2º TURNO 15h24-00h27 (473 MIN)</option>
                 <option value="434">3º TURNO 21h36-06h00 (434 MIN)</option>
-                <option value="500">ADM 07h30-17h00 (500 MIN)</option>
                 <option value="60">HORA/HORA (60 MIN)</option>
             </select>
         </div>
@@ -189,7 +188,7 @@
                 vazio:'Nenhum cálculo ainda.', alerta:'Preencha a Meta (maior que zero) e a Produção!',
                 apontar:'TEMPO A APONTAR:', positivo:'SALDO POSITIVO:', batida:'META BATIDA:',
                 abaixo:'PEÇAS ABAIXO', acima:'PEÇAS ACIMA', naMeta:'(NA META)',
-                eficiencia:'Eficiência', esperado:'Esperado', pcs:'pçs', turno1:'1º TURNO 06h00-15h24 (494 MIN)', turno2:'2º TURNO 15h24-00h27 (473 MIN)', turno3:'3º TURNO 21h36-06h00 (434 MIN)', adm:'ADM 07h30-17h00 (500 MIN)', horahora:'HORA/HORA (60 MIN)',
+                eficiencia:'Eficiência', esperado:'Esperado', pcs:'pçs', turno1:'1º TURNO 06h00-15h24 (494 MIN)', turno2:'2º TURNO 15h24-00h27 (473 MIN)', turno3:'3º TURNO 21h36-06h00 (434 MIN)', horahora:'HORA/HORA (60 MIN)',
                 escuro:'🌙 Escuro', claro:'☀️ Claro', idiomaBtn:'🇺🇸 English',
                 faltam:'Faltam', paraZerar:'peças para zerar', shareTitulo:'Cálculo de Produção', shareMeta:'Meta', shareProd:'Produzido', shareHora:'pçs/hora' },
             en: { titulo:'PRODUCTION CALCULATION', tempo:'Shift / Time:', meta:'Target (Pcs/Hour):', prod:'Total Produced:',
@@ -198,7 +197,7 @@
                 vazio:'No calculations yet.', alerta:'Enter the Target (greater than zero) and Production!',
                 apontar:'TIME TO REPORT:', positivo:'POSITIVE BALANCE:', batida:'TARGET MET:',
                 abaixo:'PIECES BELOW', acima:'PIECES ABOVE', naMeta:'(ON TARGET)',
-                eficiencia:'Efficiency', esperado:'Expected', pcs:'pcs', turno1:'1ST SHIFT 06:00-15:24 (494 MIN)', turno2:'2ND SHIFT 15:24-00:27 (473 MIN)', turno3:'3RD SHIFT 21:36-06:00 (434 MIN)', adm:'ADMIN 07:30-17:00 (500 MIN)', horahora:'HOURLY (60 MIN)',
+                eficiencia:'Efficiency', esperado:'Expected', pcs:'pcs', turno1:'1ST SHIFT 06:00-15:24 (494 MIN)', turno2:'2ND SHIFT 15:24-00:27 (473 MIN)', turno3:'3RD SHIFT 21:36-06:00 (434 MIN)', horahora:'HOURLY (60 MIN)',
                 escuro:'🌙 Dark', claro:'☀️ Light', idiomaBtn:'🇧🇷 Português',
                 faltam:'Need', paraZerar:'more pieces to break even', shareTitulo:'Production Calculation', shareMeta:'Target', shareProd:'Produced', shareHora:'pcs/hour' }
         };
@@ -220,8 +219,7 @@
             $('tempo').options[0].text = t.turno1;
             $('tempo').options[1].text = t.turno2;
             $('tempo').options[2].text = t.turno3;
-            $('tempo').options[3].text = t.adm;
-            $('tempo').options[4].text = t.horahora;
+            $('tempo').options[3].text = t.horahora;
             atualizarBotaoTema();
             mostrarHistorico();
         }
@@ -253,7 +251,7 @@
             // 2o (15:24-00:27) e 3o (21:36-06:00) se sobrepoem das 21:36 as 00:27,
             // entao a hora sozinha nao decide: se o turno que a pessoa usou da ultima
             // vez esta na janela (ou comeca/termina em ate 90 min), mantem ele.
-            const janelas = { '494': [360, 924], '473': [924, 27], '434': [1296, 360], '500': [450, 1020] };
+            const janelas = { '494': [360, 924], '473': [924, 27], '434': [1296, 360] };
             function distanciaAteJanela(j) {
                 const [ini, fim] = j;
                 const dentro = ini < fim ? (min >= ini && min < fim) : (min >= ini || min < fim);
@@ -287,7 +285,7 @@
         const TUT = {
             pt: [
                 ['🎉','Nova versão!','O app foi atualizado. Vou te mostrar rapidinho o que mudou.'],
-                ['🕕','Turnos na escala 5x2','1º 06h-15h24, 2º 15h24-00h27, 3º 21h36-06h e ADM 07h30-17h, já com os minutos úteis de cada um.'],
+                ['🕕','Turnos na escala 5x2','1º 06h-15h24, 2º 15h24-00h27, 3º 21h36-06h, já com os minutos úteis de cada um.'],
                 ['🔄','Muda sozinho','Ao abrir, o app escolhe o turno sozinho pela hora do celular e lembra do seu turno. Se precisar, é só trocar na lista.'],
                 ['⌨️','Teclado próprio','Toque no campo Meta ou Produzido e digite pelo teclado grande do app, sem abrir o teclado do celular.'],
                 ['📊','Barrinha de eficiência','No resultado, a barrinha mostra como você está: verde 100% ou mais, amarela perto da meta, vermelha longe.'],

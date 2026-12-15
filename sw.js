@@ -1,4 +1,4 @@
-const CACHE_NAME = "calculo-de-producao-cache-v3";
+const CACHE_NAME = "calculo-de-producao-cache-v4";
 const URLS = ["./", "./index.html", "./manifest.json", "./icons/icon-192.png", "./icons/icon-512.png"];
 
 self.addEventListener("install", (event) => {
